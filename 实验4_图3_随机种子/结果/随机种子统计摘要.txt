@@ -1,0 +1,127 @@
+随机种子统计摘要（论文图 3 数据；示例数据，默认超参数 / 免调参，分层五折，seed 0–9）
+
+【一行一模型：单种子 vs 十种子】
+                模型 十种子 macro-F1  十种子排名 单种子 macro-F1 范围 单种子排名范围 单种子夺冠次数
+            TabICL  0.622±0.022      1     0.591～0.661     1～5    7/10
+        ExtraTrees  0.604±0.023      2     0.565～0.639     2～6    0/10
+          CatBoost  0.603±0.016      3     0.580～0.631     1～8    1/10
+         TabPFN-v3  0.597±0.023      4     0.569～0.635     2～8    0/10
+LogisticRegression  0.596±0.022      5     0.564～0.630     2～9    0/10
+      RandomForest  0.590±0.025      6     0.545～0.626     3～8    0/10
+  GradientBoosting  0.588±0.036      7     0.528～0.628     1～8    2/10
+            TabDPT  0.572±0.027      8     0.534～0.623    3～10    0/10
+          LightGBM  0.543±0.029      9     0.507～0.589    7～11    0/10
+           XGBoost  0.541±0.024     10     0.503～0.574    8～11    0/10
+               SVM  0.496±0.016     11     0.474～0.527   10～13    0/10
+        NaiveBayes  0.492±0.015     12     0.472～0.519   11～13    0/10
+      DecisionTree  0.469±0.036     13     0.421～0.536   10～14    0/10
+          AdaBoost  0.416±0.028     14     0.374～0.449   13～15    0/10
+               KNN  0.401±0.027     15     0.361～0.437   14～15    0/10
+
+【三行式：模型 = 十种子前 5 名 ∪ seed 0 前 5 名】
+                模型  协议    macro-F1    Accuracy macro-Recall macro-Precision
+            TabICL 单种子       0.603       0.629        0.627           0.609
+            TabICL 十种子 0.622±0.022 0.649±0.021  0.634±0.017     0.648±0.027
+            TabICL  差值      −0.019      −0.020       −0.007          −0.038
+        ExtraTrees 单种子       0.615       0.624        0.617           0.647
+        ExtraTrees 十种子 0.604±0.023 0.629±0.016  0.604±0.020     0.640±0.030
+        ExtraTrees  差值      +0.011      −0.005       +0.012          +0.007
+          CatBoost 单种子       0.607       0.643        0.612           0.633
+          CatBoost 十种子 0.603±0.016 0.637±0.017  0.604±0.017     0.636±0.019
+          CatBoost  差值      +0.004      +0.006       +0.008          −0.003
+         TabPFN-v3 单种子       0.594       0.615        0.607           0.607
+         TabPFN-v3 十种子 0.597±0.023 0.626±0.022  0.605±0.021     0.630±0.028
+         TabPFN-v3  差值      −0.004      −0.011       +0.003          −0.023
+LogisticRegression 单种子       0.610       0.625        0.616           0.645
+LogisticRegression 十种子 0.596±0.022 0.624±0.018  0.601±0.021     0.619±0.024
+LogisticRegression  差值      +0.014      +0.001       +0.014          +0.026
+  GradientBoosting 单种子       0.628       0.629        0.645           0.657
+  GradientBoosting 十种子 0.588±0.036 0.617±0.030  0.594±0.035     0.619±0.040
+  GradientBoosting  差值      +0.040      +0.012       +0.051          +0.038
+
+===== 统计摘要 =====
+各种子冠军: seed0=GradientBoosting，seed1=TabICL，seed2=TabICL，seed3=TabICL，seed4=CatBoost，seed5=TabICL，seed6=TabICL，seed7=GradientBoosting，seed8=TabICL，seed9=TabICL
+冠军分布: TabICL 7 次、GradientBoosting 2 次、CatBoost 1 次
+seed 0 前 5: GradientBoosting(0.628) > ExtraTrees(0.615) > LogisticRegression(0.610) > CatBoost(0.607) > TabICL(0.603)
+十种子 前 5: TabICL(0.622) > ExtraTrees(0.604) > CatBoost(0.603) > TabPFN-v3(0.597) > LogisticRegression(0.596)
+
+相邻名次对（十种子均值差 / 单种子翻转次数 / 逐种子差值 SD）:
+              TabICL vs ExtraTrees         Δ=+0.0181  翻转 1/10  SD=0.0213
+          ExtraTrees vs CatBoost           Δ=+0.0011  翻转 4/10  SD=0.0187
+            CatBoost vs TabPFN-v3          Δ=+0.0057  翻转 4/10  SD=0.0215
+           TabPFN-v3 vs LogisticRegression Δ=+0.0013  翻转 4/10  SD=0.0247
+  LogisticRegression vs RandomForest       Δ=+0.0057  翻转 3/10  SD=0.0238
+        RandomForest vs GradientBoosting   Δ=+0.0022  翻转 2/10  SD=0.0329
+    GradientBoosting vs TabDPT             Δ=+0.0159  翻转 5/10  SD=0.0429
+              TabDPT vs LightGBM           Δ=+0.0291  翻转 3/10  SD=0.0403
+            LightGBM vs XGBoost            Δ=+0.0019  翻转 4/10  SD=0.0196
+             XGBoost vs SVM                Δ=+0.0453  翻转 1/10  SD=0.0251
+                 SVM vs NaiveBayes         Δ=+0.0041  翻转 5/10  SD=0.0143
+          NaiveBayes vs DecisionTree       Δ=+0.0221  翻转 3/10  SD=0.0311
+        DecisionTree vs AdaBoost           Δ=+0.0537  翻转 1/10  SD=0.0372
+            AdaBoost vs KNN                Δ=+0.0152  翻转 4/10  SD=0.0423
+
+两两比较翻转率（按十种子均值差分档）:
+           对数  相反种子比例  至少翻转一次的对数
+bin                             
+<0.02      22   0.350         22
+0.02~0.05  20   0.100         10
+0.05~0.10  25   0.016          4
+>=0.10     38   0.000          0
+
+前 7 名簇内两两（Δ十种子 / 翻转 / 配对 t 检验 P）:
+              TabICL vs ExtraTrees         Δ=+0.0181  翻转 1/10  P=0.0248*
+              TabICL vs CatBoost           Δ=+0.0192  翻转 2/10  P=0.0081**
+              TabICL vs TabPFN-v3          Δ=+0.0249  翻转 0/10  P=0.0056**
+              TabICL vs LogisticRegression Δ=+0.0262  翻转 1/10  P=0.0022**
+              TabICL vs RandomForest       Δ=+0.0319  翻转 0/10  P=0.0005***
+              TabICL vs GradientBoosting   Δ=+0.0341  翻转 2/10  P=0.0126*
+          ExtraTrees vs CatBoost           Δ=+0.0011  翻转 4/10  P=0.8580
+          ExtraTrees vs TabPFN-v3          Δ=+0.0068  翻转 5/10  P=0.4060
+          ExtraTrees vs LogisticRegression Δ=+0.0081  翻转 3/10  P=0.1291
+          ExtraTrees vs RandomForest       Δ=+0.0138  翻转 4/10  P=0.0542
+          ExtraTrees vs GradientBoosting   Δ=+0.0160  翻转 2/10  P=0.1795
+            CatBoost vs TabPFN-v3          Δ=+0.0057  翻转 4/10  P=0.4218
+            CatBoost vs LogisticRegression Δ=+0.0070  翻转 6/10  P=0.2841
+            CatBoost vs RandomForest       Δ=+0.0127  翻转 3/10  P=0.0536
+            CatBoost vs GradientBoosting   Δ=+0.0149  翻转 3/10  P=0.1724
+           TabPFN-v3 vs LogisticRegression Δ=+0.0013  翻转 4/10  P=0.8726
+           TabPFN-v3 vs RandomForest       Δ=+0.0070  翻转 3/10  P=0.3982
+           TabPFN-v3 vs GradientBoosting   Δ=+0.0092  翻转 3/10  P=0.4636
+  LogisticRegression vs RandomForest       Δ=+0.0057  翻转 3/10  P=0.4677
+  LogisticRegression vs GradientBoosting   Δ=+0.0079  翻转 3/10  P=0.5017
+        RandomForest vs GradientBoosting   Δ=+0.0022  翻转 2/10  P=0.8379
+
+Kendall τ（单种子排序 vs 十种子排序）: seed0=0.714，seed1=0.848，seed2=0.790，seed3=0.829，seed4=0.790，seed5=0.810，seed6=0.848，seed7=0.771，seed8=0.829，seed9=0.848
+  均值 0.808，范围 0.714～0.848
+单种子冠军领先第二名: seed0=+0.013，seed1=+0.013，seed2=+0.005，seed3=+0.013，seed4=+0.011，seed5=+0.002，seed6=+0.017，seed7=+0.016，seed8=+0.004，seed9=+0.026
+
+k 个种子时（枚举全部子集）冠军 / 前三名集合 与十种子一致的比例:
+  k=1: 冠军 70.0%  前三名集合 0.0%  （10 个子集）
+  k=2: 冠军 86.7%  前三名集合 15.6%  （45 个子集）
+  k=3: 冠军 93.3%  前三名集合 27.5%  （120 个子集）
+  k=4: 冠军 100.0%  前三名集合 39.0%  （210 个子集）
+  k=5: 冠军 100.0%  前三名集合 54.8%  （252 个子集）
+  k=6: 冠军 100.0%  前三名集合 66.2%  （210 个子集）
+  k=7: 冠军 100.0%  前三名集合 75.8%  （120 个子集）
+  k=8: 冠军 100.0%  前三名集合 88.9%  （45 个子集）
+  k=9: 冠军 100.0%  前三名集合 100.0%  （10 个子集）
+
+Accuracy 排序: 十种子冠军 TabICL；单种子冠军分布 TabICL 8 次、CatBoost 1 次、GradientBoosting 1 次
+
+折间 SD / 种子间 SD:
+              TabICL 种子间 0.0223  折间 0.0810  比 3.64
+          ExtraTrees 种子间 0.0232  折间 0.0871  比 3.76
+            CatBoost 种子间 0.0160  折间 0.0917  比 5.74
+           TabPFN-v3 种子间 0.0229  折间 0.0870  比 3.79
+  LogisticRegression 种子间 0.0217  折间 0.0988  比 4.55
+        RandomForest 种子间 0.0252  折间 0.0878  比 3.49
+    GradientBoosting 种子间 0.0357  折间 0.0773  比 2.17
+              TabDPT 种子间 0.0271  折间 0.0846  比 3.12
+            LightGBM 种子间 0.0291  折间 0.0882  比 3.03
+             XGBoost 种子间 0.0239  折间 0.0919  比 3.85
+                 SVM 种子间 0.0161  折间 0.0552  比 3.42
+          NaiveBayes 种子间 0.0151  折间 0.0787  比 5.20
+        DecisionTree 种子间 0.0360  折间 0.0896  比 2.49
+            AdaBoost 种子间 0.0279  折间 0.0794  比 2.85
+                 KNN 种子间 0.0267  折间 0.0740  比 2.77

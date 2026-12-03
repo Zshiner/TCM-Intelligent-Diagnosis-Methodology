@@ -1,0 +1,9 @@
+# 实验 2（论文表 3）复现依赖 —— 实测环境：Python 3.12.10 / Windows 11
+
+numpy==2.4.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+imbalanced-learn==0.14.2
+lightgbm==4.6.0
+openpyxl==3.1.5
